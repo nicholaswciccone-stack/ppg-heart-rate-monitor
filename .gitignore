@@ -1,0 +1,23 @@
+# MATLAB
+*.asv
+*.mex*
+slprj/
+*.autosave
+*.mlx~
+codegen/
+
+# Recordings made by heart_rate_monitor.m (they can contain someone's heart data)
+Raw_Data_*.csv
+Average_BPM_*.csv
+tp*.csv
+
+# Arduino / PlatformIO build output
+build/
+.pio/
+*.elf
+*.bin
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
