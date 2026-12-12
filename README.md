@@ -6,6 +6,8 @@ A finger-clip heart rate monitor built from a red LED, a photoresistor, and an E
 
 ![Live MATLAB display: raw bridge signal, filtered signal with detected peaks, and heart rate](images/live-monitor.png)
 
+![Demo: finger in the clip, BPM updating live in MATLAB](images/demo.gif)
+
 ## Why we built it
 
 This was Project 3 for BME 60A at UC Irvine. Our group of five had to build a pulse sensor from basic parts (an LED, a photoresistor, a few resistors, and an ESP32) and get a believable heart rate out of it. It uses photoplethysmography (PPG), the same idea behind pulse oximeters and smartwatches.
@@ -14,6 +16,9 @@ This was Project 3 for BME 60A at UC Irvine. Our group of five had to build a pu
 
 1. **Sensor.** A red LED shines through your fingertip onto a CdS photoresistor. Every heartbeat pushes a little more blood into the finger. That blocks a little more light, and the photoresistor's resistance changes.
 2. **Circuit.** The photoresistor sits in one arm of a Wheatstone bridge. The bridge subtracts out the big constant light level, so the small pulse changes are easier to see.
+
+   ![Circuit schematic: 10 kΩ divider (VC to GPIO 34), 10 kΩ and photoresistor (VD to GPIO 4), and the red LED with a 220 Ω resistor](images/circuit-schematic.png)
+
 3. **ESP32 firmware** (`firmware/ppg/ppg.ino`). It reads both sides of the bridge every 10 ms (100 Hz) and sends `DATA,<ms>,<difference>` over serial.
 4. **MATLAB** (`matlab/PPG.m`):
    - keeps the last 5 seconds in a circular buffer (500 samples)
@@ -56,7 +61,7 @@ The autocorrelation plot shows how regular the signal is. The first big peak aft
 firmware/ppg/ppg.ino                                    streams the bridge output at 100 Hz
 firmware/wheatstone_calibration/wheatstone_calibration.ino   measures the photoresistor to pick resistor values
 matlab/PPG.m                                            live filtering, BPM, CSV saving
-images/                                                 screenshots and photos
+images/                                                 screenshots, photos, schematic, demo GIF
 ```
 
 ## How to run it
